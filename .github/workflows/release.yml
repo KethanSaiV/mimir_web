@@ -34,7 +34,15 @@ jobs:
         shell: bash
         run: |
           grep -v TotalSegmentator requirements.txt > build-req.txt
-          pip install -r build-req.txt pyinstaller
+          pip install -r build-req.txt pyinstaller httpx
+
+      # No release from a red build. httpx is only for FastAPI's TestClient.
+      - name: Checks
+        run: |
+          python tests/check_api.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/check_ui.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Build exe
         run: pyinstaller server.py --name MIMIR --onedir --noconsole --noconfirm --add-data "static:static" --icon installer/mimir.ico --collect-submodules uvicorn

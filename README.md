@@ -197,4 +197,4 @@ FastAPI also generates interactive API docs at `/docs` on the app's local port (
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author. TotalSegmentator and its model weights have their own license terms; check them before any commercial use.
+MIMIR is released under the [MIT License](LICENSE). Bundled frontend libraries keep their own licences (see [static/vendor/README.md](static/vendor/README.md)); GSAP is under the GreenSock standard licence. TotalSegmentator and its model weights have their own license terms; check them before any commercial use.
